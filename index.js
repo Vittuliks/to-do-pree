@@ -87,7 +87,13 @@ function saveTasks(tasks) {
 formElement.addEventListener("submit", (event) => {
   event.preventDefault();
 
-  const itemName = inputElement.value;
+  const itemName = inputElement.value.trim();
+
+  if (!itemName) {
+    inputElement.value = "";
+    return;
+  }
+
   const newItem = createItem(itemName);
 
   listElement.prepend(newItem);
